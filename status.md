@@ -3,7 +3,8 @@
 마지막 갱신: 2026-12-14
 
 ## 현재 단계
-**9단계 진행 중 — README·공개 전 점검 완료, 👤 GitHub 저장소 만들기·Pages 켜기 대기**
+**전체 9단계 완료 — 공개 주소: https://ccj77777777-tech.github.io/team-budget-sheet/**
+(👤 공개 주소에서 등록·수정·삭제 직접 확인만 남음)
 
 ## 진행 표
 | 단계 | 내용 | 상태 | 메모 |
@@ -17,15 +18,15 @@
 | 6 | 삭제 | ✅ 완료 | 서버 `deleteExpense` + 목록 [삭제] 버튼·확인 창, 로컬 테스트 통과. **실제 웹앱 시험 통과** |
 | 7 | 변경이력 확인 | ✅ 완료 | 서버 `getHistory` + 화면 변경이력 표, 로컬 테스트 통과. 동시 저장 5건 실제 웹앱 시험 통과. **실제 웹앱 getHistory 확인** |
 | 8 | Apps Script 배포 (정식) | ✅ 완료 | 최종 점검, 버그 수정 2건, 배포 체크리스트(plan.md). **실제 웹앱에 수정 반영 확인** |
-| 9 | GitHub Pages 공개 | 🔄 진행 중 | README 작성, 공개 전 점검 통과. 👤 저장소 만들기·push·Pages 설정 남음 |
+| 9 | GitHub Pages 공개 | ✅ 완료 | 저장소 `team-budget-sheet`(공개) 생성·push, Pages(main /docs) 켬, 공개 주소에서 실제 데이터 표시 확인 |
 
 상태 표기: ⬜ 대기 · 🔄 진행 중 · 👤 사용자 작업 대기 · ✅ 완료 · ⚠️ 문제 있음
 
 ## 사용자 작업 대기 목록
 - [x] 📋 최종 `apps-script/Code.gs` 붙여 넣기 → 🚀 새 버전 배포 (수정 2건 실제 반영 확인)
-- [ ] GitHub 공개 저장소 만들고 파일 올리기 (Claude 가 gh 로 대신할 수 있음 — 승인 필요)
-- [ ] 저장소 Settings → Pages → Branch: main, 폴더: /docs → Save
-- [ ] 🔗 GitHub Pages 주소 복사 → 접속해 조회·등록·수정·삭제 최종 확인
+- [x] GitHub 공개 저장소 만들고 파일 올리기 (사용자 승인 후 Claude 가 gh 로 진행)
+- [x] Pages 설정: Branch main, 폴더 /docs
+- [ ] 🔗 https://ccj77777777-tech.github.io/team-budget-sheet/ 접속해 등록·수정·삭제 직접 확인 (조회는 Claude 가 확인함)
 
 ## 1단계 결과
 - 로컬 모의 실행: 예산 12행, 지출 30행(EXP-0001~0030, 일자순), 변경이력 머리글만
@@ -93,7 +94,12 @@
 - 로컬 회귀 시험: 1·2·4·5·6·7단계 시험 모두 이전과 같은 결과
 - 배포 설정 체크리스트·문제 해결 표를 plan.md 8단계에 추가
 
-## 9단계 결과 (진행 중)
+## 9단계 결과
+- 같은 계정에 예전 버전 `team-budget` 저장소(로그인 기능 추가판, Pages 켜져 있음)가 이미 있어 덮어쓰지 않음 → 사용자 선택으로 새 저장소 `team-budget-sheet` 사용
+- 저장소: https://github.com/ccj77777777-tech/team-budget-sheet (공개, main)
+- 공개 주소: https://ccj77777777-tech.github.io/team-budget-sheet/ — 빌드 약 40초, HTTP 200
+- 공개 주소를 헤드리스 Edge 로 열어 확인: 집행률 12행(초과 2건), 지출 30건·11,948,000원, 변경이력 0건, 오류 메시지 없음 → github.io 에서 웹앱 호출(CORS) 정상
+- `.gitignore` 추가 (OS 파일, .env 등)
 - 실제 웹앱: 8단계 수정 반영 확인 (`toString`·`constructor`·`hasOwnProperty`·`__proto__` → "알 수 없는 작업입니다")
 - `README.md` 작성: 구조, 기능, 설치 순서, API 표, 보안 한계, 파일 목록
 - 공개 전 점검: 공개될 파일 9개(CLAUDE.md, README.md, prd/plan/status.md, apps-script/Code.gs, docs/3개). 이메일·전화번호·키·토큰·비밀번호 패턴 없음. 작성자 이름 6개 모두 '○가상'. 공개되는 민감 값은 `docs/config.js` 의 웹앱 주소뿐(의도된 공개, 보안 한계에 명시)
