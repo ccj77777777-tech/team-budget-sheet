@@ -1,0 +1,9 @@
+# OS·편집기 파일
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+
+# 비밀값을 담은 파일은 올리지 않는다
+.env
+*.local.*
